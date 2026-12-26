@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self' mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'self'; upgrade-insecure-requests
   Referrer-Policy: strict-origin-when-cross-origin
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -8,3 +8,10 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Only this site may embed the public CV PDF (used by the /cv preview)
+/cv/shorif-ahmmed-resume.pdf
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'self'
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN

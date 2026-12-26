@@ -58,3 +58,6 @@
 - Fixed the Work image zoom and the Contact email Reveal/Copy buttons: the build inlined their scripts, which the site Content-Security-Policy blocks. Scripts are now always built as separate files; the policy is unchanged.
 - Enlarged photos now use the full screen width on phones.
 - Added `pnpm test:csp` to catch blocked inline scripts after a build.
+
+## 2026-12-26 — CV preview fix
+- Fixed the blocked PDF preview on the CV page: pages may now embed files from this site only (`object-src 'self'`), and only the public CV PDF may be framed, by this site alone. All other pages still refuse framing.
