@@ -7,5 +7,7 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   compressHTML: true,
+  // The Content-Security-Policy in public/_headers allows only external scripts,
+  // so small scripts must never be inlined into the page.
+  vite: { build: { assetsInlineLimit: 0 } },
 });
-

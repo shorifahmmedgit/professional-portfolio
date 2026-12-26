@@ -53,3 +53,8 @@
 - Centred the desktop menu links and made the contact arrow visible.
 - Fixed "Home" being marked as the current page on every page.
 - Restored single-column CV and Experience layouts on small screens, removing sideways scrolling.
+
+## 2026-12-26 — Image zoom and email button fix
+- Fixed the Work image zoom and the Contact email Reveal/Copy buttons: the build inlined their scripts, which the site Content-Security-Policy blocks. Scripts are now always built as separate files; the policy is unchanged.
+- Enlarged photos now use the full screen width on phones.
+- Added `pnpm test:csp` to catch blocked inline scripts after a build.

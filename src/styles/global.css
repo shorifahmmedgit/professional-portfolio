@@ -137,3 +137,5 @@ footer{padding-block:36px;font-size:.7rem}
 /* Restore the stacked layouts that the desktop rules above override */
 @media screen and (max-width:900px){.cv-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.experience-card{grid-template-columns:minmax(0,1fr)}}
+/* Phone lightbox: full-width image with the arrows underneath */
+@media(max-width:600px){.lightbox-canvas{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:12px}.lightbox-canvas img{grid-column:1/-1;grid-row:1;max-height:calc(100dvh - 152px)}.lightbox-nav{grid-row:2}.lightbox-prev{justify-self:end}.lightbox-next{justify-self:start}}

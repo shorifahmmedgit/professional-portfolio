@@ -9,7 +9,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "sync:portfolio-images": "node scripts/sync-portfolio-images.mjs",
-    "test:workflow": "node scripts/test-workflow-model.mjs"
+    "test:workflow": "node scripts/test-workflow-model.mjs",
+    "test:csp": "node scripts/test-csp-scripts.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",
