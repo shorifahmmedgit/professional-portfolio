@@ -6,6 +6,10 @@ interface Props { title: string; description: string; image?: string; type?: 'we
 const { title, description, image = '/og-default.svg', type = 'website' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const fullTitle = title === 'Shorif Ahmmed' ? title : `${title} — Shorif Ahmmed`;
+const isCurrent = (href: string) => {
+  const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+  return href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+};
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -67,13 +71,13 @@ const graph = {
     <header class="site-header">
       <a class="brand" href="/" aria-label="Shorif Ahmmed home"><span aria-hidden="true">▦</span><b>Shorif Ahmmed</b></a>
       <nav class="desktop-nav" aria-label="Primary navigation">
-        {nav.map((item) => <a href={item.href} aria-current={Astro.url.pathname.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>)}
+        {nav.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
       </nav>
       <a class="header-cta" href="/contact">Start a conversation <span aria-hidden="true">↗</span></a>
       <details class="mobile-menu">
         <summary aria-label="Open navigation"><span>Menu</span><b aria-hidden="true">☰</b></summary>
         <nav aria-label="Mobile navigation">
-          {nav.map((item) => <a href={item.href} aria-current={Astro.url.pathname.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>)}
+          {nav.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
         </nav>
       </details>
     </header>
